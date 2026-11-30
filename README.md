@@ -107,15 +107,6 @@ docker build -t ${IMAGE} --build-arg NOTION_PAGE_ID .
 docker run -d --name nobelium -p 3000:3000 -e NOTION_PAGE_ID=${NOTION_PAGE_ID} nobelium:latest
 ```
 
-### Use default docker image
-```
-# pull image
-docker pull ghcr.io/craigary/nobelium:main
-
-# run with docker
-docker run -d --name nobelium -p 3000:3000 -e NOTION_PAGE_ID=${NOTION_PAGE_ID} ghcr.io/craigary/nobelium:main
-```
-
 ## Roadmap
 
 Check out our roadmap [here](https://craigary.notion.site/Public-Roadmap-89d184e51653445ab5b347e4efac079e)
