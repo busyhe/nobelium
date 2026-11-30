@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/router'
 import { getImageProps } from 'next/image'
 import Photo from '@/components/Photo'
@@ -76,7 +76,6 @@ export default function GalleryViewer ({ post, photos = [], open, onClose, onExi
     return () => clearTimeout(timer)
   }, [index, photos])
   useEffect(() => { if (!open) controllerRef.current?.exit() }, [open])
-  const onImageLoad = useCallback(event => controllerRef.current?.imageLoaded(event.target), [])
 
   return (
     <section ref={rootRef} className="gallery-viewer" role="dialog" aria-modal="true" aria-label={`${post.title} 篇章照片`} data-post-id={post.id} data-zoom="false">
@@ -84,7 +83,7 @@ export default function GalleryViewer ({ post, photos = [], open, onClose, onExi
       <header className="viewer-header"><span className="viewer-wordmark">{BLOG.author}</span><button type="button" className="viewer-close text-link" onClick={onClose}>Close <span aria-hidden="true">×</span></button></header>
       <div className="viewer-stage">
         <button className="viewer-image" type="button" data-gallery-image data-active="true" onClick={() => controllerRef.current?.toggleZoom()} aria-label={zoomed ? '缩小照片' : '放大照片'} aria-pressed={zoomed}>
-          <Photo key={photo.id} src={photo.src} title={photo.title} priority sizes={zoomed ? '100vw' : imageSizes} retryKey={retryKey} onLoad={onImageLoad} onError={() => setFailed(photo.id)} />
+          <Photo key={photo.id} src={photo.src} title={photo.title} priority sizes={zoomed ? '100vw' : imageSizes} retryKey={retryKey} onError={() => setFailed(photo.id)} />
         </button>
       </div>
       {failed === photo.id && <button type="button" className="viewer-retry" onClick={() => { setFailed(null); setRetryKey(key => key + 1) }}>图片加载失败，点击重试</button>}
