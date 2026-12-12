@@ -17,6 +17,15 @@ function Photo ({ src, title, priority = false, variant = 'card', index = 0, onL
   }
 
   const notion = notionImageProps(src, variant)
+  // The browser can finish a server-rendered image before React attaches
+  // event listeners. Reconcile both early successes and failures on mount.
+  const checkInitialLoad = image => {
+    if (!image?.complete || current) return
+    const failed = !image.naturalWidth
+    setResult({ src, retryKey, failed })
+    if (failed) onError?.()
+    else onLoad?.()
+  }
   const common = {
     loading: priority ? 'eager' : 'lazy',
     fetchPriority: priority ? 'high' : undefined,
@@ -31,7 +40,7 @@ function Photo ({ src, title, priority = false, variant = 'card', index = 0, onL
       {notion
         // Notion already resizes these images. Let React emit a single preload.
         // eslint-disable-next-line @next/next/no-img-element
-        ? <img key={`${src}:${retryKey}`} className="notion-photo" alt={title} decoding="async" {...common} {...notion} />
+        ? <img key={`${src}:${retryKey}`} ref={checkInitialLoad} className="notion-photo" alt={title} decoding="async" {...common} {...notion} />
         : <Image key={`${src}:${retryKey}`} src={src} alt={title} fill sizes={photoSizes[variant]} {...common} />}
     </>
   )

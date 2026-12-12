@@ -13,6 +13,7 @@ export default function GalleryViewer ({ post, photos = [], open, onClose, onExi
   const router = useRouter()
   const rootRef = useRef(null)
   const controllerRef = useRef(null)
+  const imageRef = useRef(null)
   const callbacks = useRef({ onClose, onExited })
   const writtenQuery = useRef(null)
   const [index, setIndex] = useState(0)
@@ -21,6 +22,13 @@ export default function GalleryViewer ({ post, photos = [], open, onClose, onExi
   const [retryKey, setRetryKey] = useState(0)
   const items = photos.length ? photos : [{ id: post.id, title: post.title }]
   const photo = items[index] || items[0]
+
+  function retry () {
+    // Removing the retry button would otherwise send focus outside the dialog.
+    imageRef.current?.focus({ preventScroll: true })
+    setFailed(null)
+    setRetryKey(key => key + 1)
+  }
 
   useEffect(() => { callbacks.current = { onClose, onExited } }, [onClose, onExited])
   useEffect(() => {
@@ -82,16 +90,16 @@ export default function GalleryViewer ({ post, photos = [], open, onClose, onExi
       <header className="viewer-header" inert={zoomed}>
         <span className="viewer-wordmark">{BLOG.author}</span>
         {photos.length > 0 && <CopyPhotoLink index={index} />}
-        <button type="button" className="viewer-close text-link" onClick={onClose}>Close <span aria-hidden="true">×</span></button>
+        <button type="button" className="viewer-close text-link" aria-label="关闭相册" onClick={onClose}>Close <span aria-hidden="true">×</span></button>
       </header>
       <div className="viewer-stage">
-        <button className="viewer-image" type="button" data-gallery-image data-active="true" onClick={() => controllerRef.current?.toggleZoom()} aria-label={zoomed ? '缩小照片' : '放大照片'} aria-pressed={zoomed}>
+        <button ref={imageRef} className="viewer-image" type="button" data-gallery-image data-active="true" onClick={() => controllerRef.current?.toggleZoom()} aria-label={zoomed ? '缩小照片' : '放大照片'} aria-pressed={zoomed}>
           <Photo key={photo.id} src={photo.src} title={photo.title} priority variant={zoomed ? 'large' : 'viewer'} retryKey={retryKey}
             onLoad={() => setFailed(previous => previous === photo.id ? null : previous)}
             onError={() => setFailed(photo.id)} />
         </button>
       </div>
-      {failed === photo.id && <button type="button" className="viewer-retry" onClick={() => { setFailed(null); setRetryKey(key => key + 1) }}>图片加载失败，点击重试</button>}
+      {failed === photo.id && <button type="button" className="viewer-retry" onClick={retry}>图片加载失败，点击重试</button>}
       <div className="viewer-rail-window"><div className="viewer-rail">
         {items.map((item, itemIndex) => <button type="button" className="viewer-thumb" key={item.id} data-photo-id={item.id} aria-label={`查看第 ${itemIndex + 1} 张：${item.title}`} aria-current={itemIndex === index ? 'true' : undefined} tabIndex={itemIndex === index && !zoomed ? 0 : -1} onClick={() => controllerRef.current?.go(itemIndex)}>
           {Math.abs(itemIndex - index) <= 10 && <Photo src={item.src} title={item.title} variant="thumb" index={itemIndex} />}
