@@ -77,7 +77,9 @@
 .viewer-backdrop { position: absolute; inset: 0; background: #222; opacity: 0; }
 .viewer-header { position: absolute; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: var(--grid); font-size: 14px; font-weight: 600; pointer-events: none; }
 .viewer-header button { pointer-events: auto; }
-.viewer-wordmark { font-size: 12px; }
+.viewer-wordmark { font-size: 12px; margin-right: auto; }
+.viewer-copy { margin-right: 20px; min-width: 64px; }
+.viewer-copy-url { position: absolute; right: var(--grid); top: calc(100% - 4px); width: min(320px, 88vw); padding: 10px; font-size: 14px; background: #fff; border: 1px solid; pointer-events: auto; user-select: text; }
 .viewer-close { line-height: 1.5; }
 .viewer-close > span { margin-left: 10px; }
 .viewer-image { position: relative; padding: 0; border: 0; background: transparent; cursor: zoom-in; }

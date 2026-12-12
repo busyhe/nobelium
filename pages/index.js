@@ -1,5 +1,6 @@
 import { clientConfig } from '@/lib/server/config'
 
+import { toGalleryItem } from '@/lib/content/models'
 import Container from '@/components/Container'
 import PortfolioGallery from '@/components/PortfolioGallery'
 import { getAllPosts } from '@/lib/notion'
@@ -9,7 +10,7 @@ export async function getStaticProps () {
   const posts = await getAllPosts({ includePages: false })
   return {
     props: {
-      posts: posts || []
+      posts: posts.map(toGalleryItem)
     },
     revalidate: clientConfig.revalidateTime
   }

@@ -24,7 +24,7 @@ export default function Post ({ post, blockMap, fullWidth = false }) {
           </div>
         )}
       </header>
-      {post.page_cover && <div className="post-cover"><Photo src={post.page_cover} title={post.title} priority sizes="(max-width: 680px) 90vw, 85vw" /></div>}
+      {post.page_cover && <div className="post-cover"><Photo src={post.page_cover} title={post.title} priority variant="cover" /></div>}
       <div className="post-content">
         <div className="post-body"><NotionRenderer recordMap={blockMap} fullPage={false} darkMode={dark} /></div>
         <div className="post-toc"><TableOfContents blockMap={blockMap} /></div>

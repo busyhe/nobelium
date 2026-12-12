@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/router'
 import { getImageProps } from 'next/image'
+import CopyPhotoLink from './CopyPhotoLink'
 import Photo from '@/components/Photo'
 import { useConfig } from '@/lib/config'
-import notionImageLoader from '@/lib/notion/image-loader'
+import { notionImageProps, photoSizes } from '@/lib/notion/image-loader'
 import { createViewerMotion } from '@/lib/gallery/viewer-motion'
 import { nearbyPhotos, photoIndex } from '@/lib/gallery/window'
-
-const imageSizes = '(max-width: 679px) 100vw, 70vw'
 
 export default function GalleryViewer ({ post, photos = [], open, onClose, onExited, headerRef }) {
   const BLOG = useConfig()
@@ -58,13 +57,13 @@ export default function GalleryViewer ({ post, photos = [], open, onClose, onExi
   }, [index, router])
 
   useEffect(() => {
-    // Match Next Image's responsive URL so the next slide can reuse the browser
-    // cache. Only the two immediate neighbours are prefetched at low priority.
+    // Match the rendered candidates and warm only the adjacent slides.
     const timer = setTimeout(() => {
       nearbyPhotos(photos.length, index, 1).filter(i => i !== index).forEach(i => {
         const src = photos[i].src
         if (!src) return
-        const { props } = getImageProps({ src, alt: '', fill: true, sizes: imageSizes, loader: /^https:\/\/app\.notion\.com\/(image|images|icons)\//.test(src) ? notionImageLoader : undefined })
+        const props = notionImageProps(src, 'viewer') ||
+          getImageProps({ src, alt: '', fill: true, sizes: photoSizes.viewer }).props
         const image = new window.Image()
         image.decoding = 'async'
         image.fetchPriority = 'low'
@@ -80,16 +79,22 @@ export default function GalleryViewer ({ post, photos = [], open, onClose, onExi
   return (
     <section ref={rootRef} className="gallery-viewer" role="dialog" aria-modal="true" aria-label={`${post.title} 篇章照片`} data-post-id={post.id} data-zoom="false">
       <div className="viewer-backdrop" />
-      <header className="viewer-header"><span className="viewer-wordmark">{BLOG.author}</span><button type="button" className="viewer-close text-link" onClick={onClose}>Close <span aria-hidden="true">×</span></button></header>
+      <header className="viewer-header" inert={zoomed}>
+        <span className="viewer-wordmark">{BLOG.author}</span>
+        {photos.length > 0 && <CopyPhotoLink index={index} />}
+        <button type="button" className="viewer-close text-link" onClick={onClose}>Close <span aria-hidden="true">×</span></button>
+      </header>
       <div className="viewer-stage">
         <button className="viewer-image" type="button" data-gallery-image data-active="true" onClick={() => controllerRef.current?.toggleZoom()} aria-label={zoomed ? '缩小照片' : '放大照片'} aria-pressed={zoomed}>
-          <Photo key={photo.id} src={photo.src} title={photo.title} priority sizes={zoomed ? '100vw' : imageSizes} retryKey={retryKey} onError={() => setFailed(photo.id)} />
+          <Photo key={photo.id} src={photo.src} title={photo.title} priority variant={zoomed ? 'large' : 'viewer'} retryKey={retryKey}
+            onLoad={() => setFailed(previous => previous === photo.id ? null : previous)}
+            onError={() => setFailed(photo.id)} />
         </button>
       </div>
       {failed === photo.id && <button type="button" className="viewer-retry" onClick={() => { setFailed(null); setRetryKey(key => key + 1) }}>图片加载失败，点击重试</button>}
       <div className="viewer-rail-window"><div className="viewer-rail">
         {items.map((item, itemIndex) => <button type="button" className="viewer-thumb" key={item.id} data-photo-id={item.id} aria-label={`查看第 ${itemIndex + 1} 张：${item.title}`} aria-current={itemIndex === index ? 'true' : undefined} tabIndex={itemIndex === index && !zoomed ? 0 : -1} onClick={() => controllerRef.current?.go(itemIndex)}>
-          {Math.abs(itemIndex - index) <= 10 && <Photo src={item.src} title={item.title} sizes="(max-width: 679px) 10vw, 4.2vw" loading="lazy" index={itemIndex} />}
+          {Math.abs(itemIndex - index) <= 10 && <Photo src={item.src} title={item.title} variant="thumb" index={itemIndex} />}
         </button>)}
       </div></div>
       <div className="viewer-selection-border" aria-hidden="true" />

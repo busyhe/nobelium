@@ -1,13 +1,15 @@
+import { memo } from 'react'
 import Link from 'next/link'
 import { useConfig } from '@/lib/config'
 import FormattedDate from '@/components/FormattedDate'
 import Photo from '@/components/Photo'
 
-export default function BlogPost ({ post, priority = false, index = 0 }) {
+function BlogPost ({ post, priority = false, index = 0, onNavigate }) {
   const BLOG = useConfig()
+  const href = `${BLOG.path}/${encodeURIComponent(post.slug)}`
 
   return (
-    <Link href={`${BLOG.path}/${encodeURIComponent(post.slug)}`} data-post-id={post.id} className="archive-card" prefetch={false}>
+    <Link href={href} onNavigate={onNavigate && (event => onNavigate(event, href))} data-post-id={post.id} className="archive-card" prefetch={false}>
       <article>
         <div className="archive-card-photo">
           <Photo src={post.page_cover} title={post.title} priority={priority} index={index} />
@@ -21,3 +23,5 @@ export default function BlogPost ({ post, priority = false, index = 0 }) {
     </Link>
   )
 }
+
+export default memo(BlogPost)

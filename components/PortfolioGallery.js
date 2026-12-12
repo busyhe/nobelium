@@ -74,7 +74,7 @@ export default function PortfolioGallery ({ posts = [] }) {
                     {column.map((post, row) => (
                       <div className="gallery-cell" key={row}>
                         <button type="button" className="gallery-frame" data-gallery-image data-post-id={post.id} data-category={section.slug} data-selected={section.slug === active?.slug} data-aspect="1.5" onClick={() => openPost(post)} onFocus={event => motionRef.current?.focusCategory(section.slug, event.currentTarget)} aria-label={`打开篇章：${post.title}`} tabIndex={-1}>
-                          {(imagesMounted ? section.logical >= anchor - 2 && section.logical <= anchor + 5 : section.logical >= 0 && section.logical < 4 && row === 2) && <Photo src={post.page_cover} title={post.title} index={row} loading="lazy" sizes={mode === 'full' && row === 2 && section.slot % 2 === 0 && columnIndex === 0 ? '(max-width: 679px) 100vw, 60vw' : '(max-width: 679px) 20vw, (max-aspect-ratio: 1.35) 10vw, 7vw'} />}
+                          {(imagesMounted ? section.logical >= anchor - 2 && section.logical <= anchor + 5 : section.logical >= 0 && section.logical < 4 && row === 2) && <Photo src={post.page_cover} title={post.title} index={row} variant={mode === 'full' && row === 2 && section.slot % 2 === 0 && columnIndex === 0 ? 'full' : 'grid'} />}
                         </button>
                       </div>
                     ))}
@@ -103,7 +103,7 @@ export default function PortfolioGallery ({ posts = [] }) {
           <span className="in">{BLOG.author.toUpperCase().split('').map((letter, index) => <span key={index}>{letter}</span>)}</span>
           <span className="out">{BLOG.author.toUpperCase().split('').map((letter, index) => <span key={index}>{letter}</span>)}</span>
         </h2>
-        <div className="gallery-splash-front"><div className="gallery-splash-image"><Photo src={posts.find(post => post.page_cover)?.page_cover} title="" priority sizes="100vw" /></div></div>
+        <div className="gallery-splash-front"><div className="gallery-splash-image"><Photo src={posts.find(post => post.page_cover)?.page_cover} title="" priority variant="large" /></div></div>
         <div className="gallery-splash-bottom"><p>A personal collection<br />of moments & stories.</p><p className="gallery-splash-signature">{BLOG.author}<sup>®</sup></p><span>{progress}</span></div>
       </div>
     </section>

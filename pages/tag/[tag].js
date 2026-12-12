@@ -11,7 +11,7 @@ export default function Tag ({ tags, posts, currentTag }) {
 
   if (router.isFallback) return <RouteSkeleton route={router.asPath} />
 
-  return <SearchLayout tags={tags} posts={posts} currentTag={currentTag} />
+  return <SearchLayout key={currentTag.slug} tags={tags} posts={posts} currentTag={currentTag} />
 }
 
 export async function getStaticProps ({ params }) {
