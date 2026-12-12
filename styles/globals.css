@@ -202,5 +202,6 @@ button:disabled { cursor: default; opacity: .25; }
 .route-status button { white-space: nowrap; text-decoration: underline; padding: 6px; }
 .route-status:not(.route-status--error)::before { content: ''; width: 12px; height: 12px; flex-shrink: 0; border: 2px solid #25272630; border-top-color: currentColor; border-radius: 50%; animation: route-spin .8s linear infinite; }
 @keyframes route-spin { to { transform: rotate(360deg); } }
+.notion-photo { position: absolute; inset: 0; width: 100%; height: 100%; }
 .photo-loading { position: absolute; inset: 0; background: #86857e18; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .route-status::before { animation: none !important; } }

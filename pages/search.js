@@ -1,5 +1,5 @@
 import { getAllPosts, getAllTagsFromPosts } from '@/lib/notion'
-import { clientConfig } from '@/lib/server/config'
+import { config } from '@/lib/server/config'
 import SearchLayout from '@/layouts/search'
 
 export default function search ({ tags, posts }) {
@@ -13,6 +13,6 @@ export async function getStaticProps () {
       tags,
       posts
     },
-    revalidate: clientConfig.revalidateTime
+    revalidate: config.revalidateTime
   }
 }

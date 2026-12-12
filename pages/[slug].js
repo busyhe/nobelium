@@ -1,4 +1,4 @@
-import { clientConfig } from '@/lib/server/config'
+import { config } from '@/lib/server/config'
 
 import { useRouter } from 'next/router'
 import Link from 'next/link'
@@ -22,7 +22,7 @@ export default function BlogPost ({ post, blockMap, photos, previousPath }) {
 
   if (router.isFallback) return <RouteSkeleton route={router.asPath} />
 
-  if (!post.type?.includes('Page')) {
+  if (post.type?.[0] !== 'Page') {
     return <StoryGallery key={post.id} post={post} photos={photos} previousPath={previousPath} />
   }
 
@@ -67,9 +67,9 @@ export default function BlogPost ({ post, blockMap, photos, previousPath }) {
 
 export async function getStaticPaths () {
   const posts = await getAllPosts({ includePages: true })
-  const preRenderPosts = clientConfig.preRenderPosts ?? clientConfig.postsPerPage
+  const preRenderPosts = config.preRenderPosts ?? config.postsPerPage
   return {
-    paths: posts.slice(0, preRenderPosts).map(row => `${clientConfig.path}/${row.slug}`),
+    paths: posts.slice(0, preRenderPosts).map(row => `${config.path}/${row.slug}`),
     fallback: 'blocking'
   }
 }
@@ -78,12 +78,12 @@ export async function getStaticProps ({ params: { slug } }) {
   const posts = await getAllPosts({ includePages: true })
   const post = posts.find(t => t.slug === slug)
 
-  if (!post) return { notFound: true, revalidate: clientConfig.revalidateTime }
+  if (!post) return { notFound: true, revalidate: config.revalidateTime }
 
   const blockMap = await getPostBlocks(post.id)
 
   return {
-    props: getDetailProps(post, blockMap, post.type?.includes('Page') ? [] : getPostPhotos(post, blockMap)),
-    revalidate: clientConfig.revalidateTime
+    props: getDetailProps(post, blockMap, post.type?.[0] === 'Page' ? [] : getPostPhotos(post, blockMap)),
+    revalidate: config.revalidateTime
   }
 }
