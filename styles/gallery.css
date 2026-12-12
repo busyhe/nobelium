@@ -18,6 +18,10 @@
 .gallery-section { --section-width: calc(var(--grid) * 15); position: absolute; top: 0; left: 0; width: var(--section-width); height: 100%; display: flex; transform: translate3d(calc(var(--section-index) * var(--section-width)), 0, 0); will-change: transform; }
 .gallery-column { display: flex; align-items: center; flex-wrap: wrap; height: calc(100% - var(--grid) * 4); width: calc(var(--grid) * 4); margin: 0 calc(var(--grid) * 1.75); position: relative; top: calc(var(--grid) * 1.25); flex-shrink: 0; }
 .gallery-cell { display: flex; align-items: center; justify-content: center; position: relative; height: calc(var(--grid) * 4); width: calc(var(--grid) * 4); }
+.gallery-cell:nth-child(1) { transform: translateY(calc(2 * var(--row-shift, 0px))); }
+.gallery-cell:nth-child(2) { transform: translateY(var(--row-shift, 0px)); }
+.gallery-cell:nth-child(4) { transform: translateY(calc(-1 * var(--row-shift, 0px))); }
+.gallery-cell:nth-child(5) { transform: translateY(calc(-2 * var(--row-shift, 0px))); }
 .gallery-frame { position: absolute; width: 100%; height: 65%; cursor: pointer; overflow: hidden; padding: 0; border: 0; background: transparent; }
 .gallery-frame img { object-fit: cover; }
 .gallery-frame > img, .gallery-frame > .photo-placeholder { opacity: .2; filter: grayscale(1); transition: opacity 1s, filter 1s; }
