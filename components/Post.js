@@ -9,7 +9,7 @@ import TableOfContents from '@/components/TableOfContents'
 export default function Post ({ post, blockMap, fullWidth = false }) {
   const BLOG = useConfig()
   const { dark } = useTheme()
-  const isPage = post.type?.includes('Page')
+  const isPage = post.type?.[0] === 'Page'
 
   return (
     <article className={`post${fullWidth ? ' post--wide' : ''}`}>

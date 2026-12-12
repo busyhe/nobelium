@@ -1,4 +1,4 @@
-import { clientConfig } from '@/lib/server/config'
+import { config } from '@/lib/server/config'
 
 import { toGalleryItem } from '@/lib/content/models'
 import Container from '@/components/Container'
@@ -12,7 +12,7 @@ export async function getStaticProps () {
     props: {
       posts: posts.map(toGalleryItem)
     },
-    revalidate: clientConfig.revalidateTime
+    revalidate: config.revalidateTime
   }
 }
 

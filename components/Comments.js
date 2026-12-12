@@ -43,7 +43,7 @@ const Comments = ({ frontMatter }) => {
             id: frontMatter.id,
             title: frontMatter.title,
             clientID: BLOG.comment.gitalkConfig.clientID,
-            clientSecret: BLOG.comment.gitalkConfig.clientSecret,
+            proxy: BLOG.comment.gitalkConfig.proxy,
             repo: BLOG.comment.gitalkConfig.repo,
             owner: BLOG.comment.gitalkConfig.owner,
             admin: BLOG.comment.gitalkConfig.admin,

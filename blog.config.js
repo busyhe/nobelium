@@ -47,7 +47,7 @@ const BLOG = {
       owner: '',
       admin: [],
       clientID: '',
-      clientSecret: '',
+      proxy: '', // Gitalk OAuth exchange endpoint. Keep secrets on that server.
       distractionFreeMode: false
     },
     utterancesConfig: {
